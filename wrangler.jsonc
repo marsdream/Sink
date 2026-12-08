@@ -58,7 +58,11 @@
       "bucket_name": "sink" // Override with DEPLOY_R2_BUCKET_NAME
     }
   ],
+  // Daily R2 backup moved to GitHub Actions (private repo marsdream/ops-scheduler).
+  // Workers Free plan allows only 5 cron triggers per account; this slot was
+  // freed for the EdgeEver worker's */5 * * * * migration/search-backfill job.
+  // Manual backup endpoint stays available: POST /api/backup (Bearer auth).
   "triggers": {
-    "crons": ["0 0 * * *"] // Run backup task daily at 00:00 UTC
+    "crons": []
   }
 }
